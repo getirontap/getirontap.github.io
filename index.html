@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07090c" />
+    <meta name="google-site-verification" content="Obx8sqK8lcn5WWEdachvjrzXiukILRwGnzHr0Yg0aXI" />
+    <script>
+      (function () {
+        try {
+          if (location.hash && location.hash.indexOf('#plan=') === 0) {
+            location.replace('./app/' + location.hash);
+            return;
+          }
+          var isStandalone =
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+            window.navigator.standalone === true;
+          if (isStandalone && (location.pathname === '/' || location.pathname === '/index.html')) {
+            location.replace('./app/' + location.hash);
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <meta
+      name="description"
+      content="IronTap is a fast, 100% offline one-thumb workout logger, Olympic barbell plate calculator, and pocket-safe gym rest timer. No signup, no keyboard popups mid-set. Android APK, iPhone Safari &amp; Web."
+    />
+    <link rel="canonical" href="https://getirontap.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IronTap" />
+    <meta property="og:title" content="IronTap — Offline Workout Logger, Plate Calculator &amp; Rest Timer" />
+    <meta
+      property="og:description"
+      content="Log sets in one tap with zero keyboard popups mid-set, live Olympic plate math, and pocket-safe rest alarms. 100% offline on Android, iPhone &amp; Web."
+    />
+    <meta property="og:url" content="https://getirontap.github.io/" />
+    <meta property="og:image" content="https://getirontap.github.io/og-preview.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="IronTap offline one-thumb workout logger" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IronTap — Offline Workout Logger, Plate Calculator &amp; Rest Timer" />
+    <meta
+      name="twitter:description"
+      content="Log sets in one tap with zero keyboard popups mid-set, live Olympic plate math, and pocket-safe rest alarms. 100% offline on Android, iPhone &amp; Web."
+    />
+    <meta name="twitter:image" content="https://getirontap.github.io/og-preview.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <title>IronTap — Offline Workout Logger, Plate Calculator &amp; Rest Timer</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "IronTap",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Android, iOS, Web",
+        "url": "https://getirontap.github.io/",
+        "downloadUrl": "https://getirontap.github.io/IronTap-latest.apk",
+        "image": "https://getirontap.github.io/og-preview.png",
+        "screenshot": [
+          "https://getirontap.github.io/screenshots/live-logging.png",
+          "https://getirontap.github.io/screenshots/plate-loader.png",
+          "https://getirontap.github.io/screenshots/rest-timer.png"
+        ],
+        "description": "Offline-first, one-thumb weightlifting workout logger with zero keyboard popups mid-set, live Olympic barbell plate calculator, pocket-safe rest alarms, and Strong/Hevy CSV import.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: radial-gradient(circle at 50% 0%, #14261c 0%, #07090c 52%);
+        color: #f8f9fb;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 32px 18px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .hero {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .hero img {
+        width: 76px;
+        height: 76px;
+        border-radius: 20px;
+        border: 1px solid rgba(50, 235, 114, 0.42);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 32px rgba(50, 235, 114, 0.24);
+      }
+      .brand {
+        font-size: 2rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        margin: 0;
+      }
+      .brand span { color: #32eb72; }
+      .sub {
+        margin: 0;
+        font-size: 0.96rem;
+        color: #b4bac7;
+        line-height: 1.5;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: rgba(50, 235, 114, 0.14);
+        border: 1px solid rgba(50, 235, 114, 0.36);
+        color: #32eb72;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .pill {
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #cfd4df;
+        font-size: 0.76rem;
+        font-weight: 600;
+      }
+
+      /* Screenshot Showcase */
+      .gallery {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 6px 2px 10px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .gallery::-webkit-scrollbar { display: none; }
+      .shot {
+        flex: 0 0 228px;
+        scroll-snap-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+      }
+      .phone-frame {
+        width: 100%;
+        border-radius: 24px;
+        padding: 6px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(50, 235, 114, 0.2) 55%, rgba(255, 255, 255, 0.06));
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      }
+      .phone-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 19px;
+        background: #09090c;
+      }
+      .shot-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #d5dae5;
+        letter-spacing: 0.01em;
+      }
+      .shot-sub {
+        font-size: 0.72rem;
+        color: #828999;
+        margin-top: -5px;
+      }
+
+      /* 15-Second Promo Video Showcase */
+      .video-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .video-kicker {
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #32eb72;
+      }
+      .video-shell {
+        width: 100%;
+        max-width: 286px;
+        border-radius: 26px;
+        padding: 7px;
+        background: linear-gradient(160deg, rgba(50, 235, 114, 0.48), rgba(255, 255, 255, 0.12) 55%, rgba(50, 235, 114, 0.2));
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72), 0 0 36px rgba(50, 235, 114, 0.16);
+      }
+      .video-shell video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        border-radius: 20px;
+        background: #09090c;
+        object-fit: cover;
+      }
+      .video-hint {
+        font-size: 0.75rem;
+        color: #8b93a4;
+      }
+
+      /* Install Cards */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        max-width: 720px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .card {
+        background: rgba(18, 19, 25, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card--primary {
+        border-color: rgba(50, 235, 114, 0.4);
+        background: linear-gradient(160deg, rgba(22, 36, 28, 0.94), rgba(14, 15, 20, 0.96));
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+      .card p, .card ol {
+        margin: 0;
+        font-size: 0.86rem;
+        color: #a4a9b6;
+        line-height: 1.5;
+      }
+      .card ol { padding-left: 18px; }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 50px;
+        border-radius: 14px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+        transition: transform 0.12s ease, opacity 0.12s ease;
+      }
+      .btn:active { transform: scale(0.985); }
+      .btn--green {
+        background: linear-gradient(180deg, #42f27f 0%, #22c55e 100%);
+        color: #031509;
+        box-shadow: 0 8px 24px rgba(50, 235, 114, 0.32);
+      }
+      .btn--dark {
+        background: #1c1d26;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #f8f9fb;
+      }
+      .feedback-card {
+        max-width: 720px;
+        width: 100%;
+        margin: 0 auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .feedback-card .btn {
+        width: auto;
+        height: 42px;
+        padding: 0 18px;
+        font-size: 0.85rem;
+      }
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        margin-top: 8px;
+      }
+      .hero-cta-row .btn {
+        width: auto;
+        min-width: 210px;
+        padding: 0 20px;
+      }
+      .hero-cta-note {
+        font-size: 0.78rem;
+        color: #9aa2b2;
+        margin-top: 2px;
+      }
+      .trust-box {
+        margin-top: 6px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.75rem;
+        line-height: 1.45;
+        color: #9fa6b5;
+      }
+      .trust-box strong {
+        color: #dfe4ee;
+      }
+      .sha-code {
+        display: block;
+        margin-top: 6px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.35);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.68rem;
+        color: #8ee8ad;
+        word-break: break-all;
+      }
+      .seo-features {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .seo-feature {
+        background: rgba(20, 22, 29, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .seo-feature h3 {
+        margin: 0 0 6px;
+        font-size: 0.94rem;
+        color: #f8f9fb;
+      }
+      .seo-feature p {
+        margin: 0;
+        font-size: 0.83rem;
+        line-height: 1.5;
+        color: #aeb5c4;
+      }
+      @media (min-width: 680px) {
+        .seo-features {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .foot {
+        text-align: center;
+        font-size: 0.74rem;
+        color: #6f7583;
+        margin-top: 2px;
+      }
+
+      @media (min-width: 680px) {
+        .gallery {
+          justify-content: center;
+          overflow-x: visible;
+        }
+        .shot {
+          flex: 1 1 0;
+          max-width: 236px;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <img src="./icon-192.png" alt="IronTap" />
+        <span class="badge" id="ver-badge">Beta Release</span>
+        <h1 class="brand">IRON<span>TAP</span></h1>
+        <p class="sub">
+          Offline-first workout logger built for one-thumb lifting — zero keyboard popups mid-set,
+          live Olympic plate math, and pocket-safe rest alarms.
+        </p>
+        <div class="pill-row">
+          <span class="pill">100% Offline</span>
+          <span class="pill">No Signup Needed</span>
+          <span class="pill">Paused vs. TnG Bench</span>
+          <span class="pill">LB &amp; KG</span>
+        </div>
+        <div class="hero-cta-row">
+          <a class="btn btn--green" id="btn-hero-web" href="./app/">
+            Open Web App Now (No Sign-Up)
+          </a>
+          <a class="btn btn--dark" id="btn-hero-apk" href="./IronTap-latest.apk" download>
+            Download Android APK
+          </a>
+        </div>
+        <span class="hero-cta-note">
+          Works offline on iPhone Safari, Android &amp; Desktop · Import Strong or Hevy CSV in 2 taps
+        </span>
+      </section>
+
+      <section class="video-section" aria-label="IronTap 15-second demo commercial">
+        <span class="video-kicker">Watch the 15-Second Spot (Sound On)</span>
+        <div class="video-shell">
+          <video
+            id="demo-video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="./irontap-demo-poster.jpg"
+          >
+            <source src="./irontap-demo.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <span class="video-hint">Tap play to see one-thumb logging &amp; live plate math in action</span>
+      </section>
+
+      <section class="gallery" aria-label="IronTap app screenshots">
+        <div class="shot">
+          <div class="phone-frame">
+            <img src="./screenshots/live-logging.png" alt="IronTap one-thumb live set logging screen" loading="eager" />
+          </div>
+          <div class="shot-label">One-Thumb Logging</div>
+          <div class="shot-sub">Zero keyboard popups mid-set</div>
+        </div>
+        <div class="shot">
+          <div class="phone-frame">
+            <img src="./screenshots/plate-loader.png" alt="IronTap live Olympic plate loader modal" loading="eager" />
+          </div>
+          <div class="shot-label">Live Plate Loader</div>
+          <div class="shot-sub">Synced directly to your set</div>
+        </div>
+        <div class="shot">
+          <div class="phone-frame">
+            <img src="./screenshots/rest-timer.png" alt="IronTap pocket-safe rest timer counting down" loading="eager" />
+          </div>
+          <div class="shot-label">Pocket-Safe Rest Timer</div>
+          <div class="shot-sub">Chime or silent vibrate + overtime</div>
+        </div>
+      </section>
+
+      <div class="cards-grid">
+        <section class="card card--primary">
+          <h2>Android (Native App)</h2>
+          <p>Native vibration haptics, locked-pocket gym rest alarm, and automatic in-app update alerts.</p>
+          <a class="btn btn--green" id="btn-apk" href="./IronTap-latest.apk" download>
+            Download IronTap APK
+          </a>
+          <ol>
+            <li>Tap <strong>Download IronTap APK</strong> above.</li>
+            <li>Open the file (allow <em>Install unknown apps</em> once if asked).</li>
+            <li>Tap <strong>Install</strong> and allow notifications for rest alerts.</li>
+          </ol>
+          <div class="trust-box">
+            <strong>Why Android asks once:</strong> IronTap is distributed directly as a signed APK
+            (no app store account required), so Play Protect shows a standard &ldquo;unrecognized developer&rdquo; prompt on first install. Zero ads, zero trackers, zero background network calls.
+            <span class="sha-code" id="apk-sha256" style="display:none;"></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>iPhone / Web App</h2>
+          <p>Try instantly in any browser, or add to your iPhone home screen for full-screen offline use.</p>
+          <a class="btn btn--dark" id="btn-web" href="./app/">
+            Open IronTap Web App
+          </a>
+          <ol>
+            <li>Tap <strong>Open IronTap Web App</strong> in Safari.</li>
+            <li>Tap the <strong>Share</strong> icon (box with up arrow).</li>
+            <li>Tap <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
+          </ol>
+        </section>
+      </div>
+
+      <section class="seo-features" aria-label="IronTap features for strength lifters">
+        <article class="seo-feature">
+          <h3>One-Thumb Gym Log, Zero Keyboard Popups</h3>
+          <p>
+            Log barbell and dumbbell sets between breaths with oversized thumb steppers, automatic carry-forward across working sets, and instant 5-second undo — built for sweaty hands and dead basement Wi-Fi.
+          </p>
+        </article>
+        <article class="seo-feature">
+          <h3>Olympic Plate Calculator &amp; Pocket-Safe Timer</h3>
+          <p>
+            See exact 45 lb or 20 kg barbell plate breakdowns synced live to your set weight, plus a radial rest timer that counts into amber overtime and alerts you even when your phone is locked.
+          </p>
+        </article>
+        <article class="seo-feature">
+          <h3>Keep Your History — Strong &amp; Hevy CSV Import</h3>
+          <p>
+            Switch in seconds with built-in Strong and Hevy CSV import, separate Paused vs. Touch-and-Go Bench records, Squat &amp; Deadlift strength ratios, and one-tap JSON/CSV local backups.
+          </p>
+        </article>
+      </section>
+
+      <section class="card feedback-card">
+        <div>
+          <h2>Testing the Beta?</h2>
+          <p>Spot a bug or want a feature added? Email us directly or drop a comment on the Reddit thread.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a
+            class="btn btn--green"
+            id="btn-email-feedback"
+            href="mailto:getirontap@gmail.com?subject=IronTap%20Beta%20Feedback"
+          >
+            Email Feedback
+          </a>
+          <a
+            class="btn btn--dark"
+            id="btn-feedback"
+            href="https://www.reddit.com/r/betatests/comments/1y8x9m7/looking_for_gym_lifters_to_beta_test_irontap_an/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Reddit Thread
+          </a>
+        </div>
+      </section>
+
+      <footer class="foot">
+        © 2026 IronTap · getirontap@gmail.com ·
+        <a href="./privacy.html" style="color: #32eb72; text-decoration: none; font-weight: 600">Privacy Policy</a>
+        · All Rights Reserved
+      </footer>
+    </main>
+
+    <script>
+      fetch('./version.json', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && d.version) {
+            document.getElementById('ver-badge').textContent = 'Beta v' + d.version;
+          }
+          if (d && d.apkSha256) {
+            var shaEl = document.getElementById('apk-sha256');
+            if (shaEl) {
+              shaEl.textContent = 'APK SHA-256: ' + d.apkSha256;
+              shaEl.style.display = 'block';
+            }
+          }
+        })
+        .catch(() => {});
+
+      (function () {
+        var NS = 'irontap-beta-v1';
+        function ping(key) {
+          try {
+            fetch('https://abacus.jasoncameron.dev/hit/' + NS + '/' + key, {
+              mode: 'cors',
+              keepalive: true,
+            }).catch(function () {});
+          } catch (_) {}
+        }
+        try {
+          if (location.hostname === 'getirontap.github.io') {
+            if (!sessionStorage.getItem('it_dl_view')) {
+              sessionStorage.setItem('it_dl_view', '1');
+              ping('download-page-views');
+              var ua = navigator.userAgent || '';
+              if (/Android/i.test(ua)) ping('views-android');
+              else if (/iPhone|iPad|iPod/i.test(ua)) ping('views-ios');
+              else ping('views-desktop');
+              var ref = document.referrer || '';
+              if (/reddit\.com|redd\.it/i.test(ref)) ping('ref-reddit');
+              else if (/tiktok\.com/i.test(ref)) ping('ref-tiktok');
+            }
+            var apkBtn = document.getElementById('btn-apk');
+            if (apkBtn) apkBtn.addEventListener('click', function () { ping('apk-downloads'); });
+            var heroApkBtn = document.getElementById('btn-hero-apk');
+            if (heroApkBtn) heroApkBtn.addEventListener('click', function () { ping('apk-downloads'); });
+            var webBtn = document.getElementById('btn-web');
+            if (webBtn) webBtn.addEventListener('click', function () { ping('web-app-clicks'); });
+            var heroWebBtn = document.getElementById('btn-hero-web');
+            if (heroWebBtn) heroWebBtn.addEventListener('click', function () { ping('web-app-clicks'); });
+            var demoVid = document.getElementById('demo-video');
+            if (demoVid) {
+              var vidPinged = false;
+              demoVid.addEventListener('play', function () {
+                if (!vidPinged) {
+                  vidPinged = true;
+                  ping('video-plays');
+                }
+              });
+            }
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </body>
+</html>

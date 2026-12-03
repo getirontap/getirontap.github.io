@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07090c" />
+    <meta
+      name="description"
+      content="Offline-first, one-thumb workout logger with zero keyboard popups mid-set, live Olympic plate loader, and pocket-safe rest alarms."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IronTap" />
+    <meta property="og:title" content="IronTap — Fast Offline One-Thumb Workout Logger" />
+    <meta
+      property="og:description"
+      content="Log sets in one tap with zero keyboard popups mid-set, live Olympic plate loader, and pocket-safe rest alarms. 100% offline."
+    />
+    <meta property="og:url" content="https://getirontap.github.io/app/" />
+    <meta property="og:image" content="https://getirontap.github.io/og-preview.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="IronTap offline one-thumb workout logger" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IronTap — Fast Offline One-Thumb Workout Logger" />
+    <meta
+      name="twitter:description"
+      content="Log sets in one tap with zero keyboard popups mid-set, live Olympic plate loader, and pocket-safe rest alarms. 100% offline."
+    />
+    <meta name="twitter:image" content="https://getirontap.github.io/og-preview.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <style>
+      html, body {
+        margin: 0;
+        background: #07090c;
+      }
+    </style>
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <title>IronTap</title>
+    <script type="module" crossorigin src="/app/assets/index-Dmj5tm9A.js"></script>
+    <link rel="stylesheet" crossorigin href="/app/assets/index-Cpuzbqnq.css">
+  <link rel="manifest" href="/app/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var NS = 'irontap-beta-v1';
+        function ping(key) {
+          try {
+            fetch('https://abacus.jasoncameron.dev/hit/' + NS + '/' + key, {
+              mode: 'cors',
+              keepalive: true,
+            }).catch(function () {});
+          } catch (_) {}
+        }
+        try {
+          var isWebProd = location.hostname === 'getirontap.github.io';
+          var isNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+          // Option A: Native Android app makes zero analytics/telemetry network calls ("No data collected" on Google Play).
+          if (!isWebProd || isNative) return;
+          if (!localStorage.getItem('it_first_open_v1')) {
+            localStorage.setItem('it_first_open_v1', '1');
+            localStorage.setItem('it_first_open_ts_v1', String(Date.now()));
+            ping('web-unique-users');
+          } else if (!localStorage.getItem('it_first_open_ts_v1')) {
+            localStorage.setItem('it_first_open_ts_v1', String(Date.now()));
+          } else if (!localStorage.getItem('it_d7_pinged_v1')) {
+            var firstTs = Number(localStorage.getItem('it_first_open_ts_v1') || '0');
+            if (firstTs > 0 && Date.now() - firstTs >= 7 * 24 * 60 * 60 * 1000) {
+              localStorage.setItem('it_d7_pinged_v1', '1');
+              ping('day7-returning-users');
+            }
+          }
+          if (!sessionStorage.getItem('it_sess_v1')) {
+            sessionStorage.setItem('it_sess_v1', '1');
+            ping('app-sessions');
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07090c" />
+    <title>IronTap — Privacy Policy</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090c;
+        --surface: #11131a;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f5f7fb;
+        --muted: #9aa3b2;
+        --accent: #32eb72;
+        --accent-soft: rgba(50, 235, 114, 0.12);
+        --accent-border: rgba(50, 235, 114, 0.35);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+      }
+      .brand strong {
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      .back-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .back-link:hover { text-decoration: underline; }
+      .badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      .updated {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 24px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px 22px;
+        margin-bottom: 16px;
+      }
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        color: var(--text);
+      }
+      .card p, .card li {
+        color: #cfd5e1;
+        font-size: 15px;
+        margin: 0 0 10px;
+      }
+      .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+      ul {
+        padding-left: 20px;
+        margin: 8px 0 0;
+      }
+      a { color: var(--accent); }
+      footer {
+        margin-top: 28px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="header">
+        <a class="brand" href="./download.html">
+          <img src="./icon-192.png" alt="IronTap icon" />
+          <strong>IronTap</strong>
+        </a>
+        <a class="back-link" href="./download.html">← Back to Download</a>
+      </div>
+
+      <span class="badge">Zero Personal Data Collected</span>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Effective Date: November 30, 2026 · App Package: <code>app.irontap.logger</code></p>
+
+      <section class="card">
+        <h2>1. The Short Version</h2>
+        <p>
+          <strong>IronTap does not collect, sell, or share your personal data.</strong>
+          There are no user accounts, no cloud servers storing your workouts, no advertising SDKs,
+          and no third-party analytics trackers inside the Android app.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>2. Local-Only Data Storage</h2>
+        <p>
+          All workouts, custom lifts, workout templates, personal records, and optional body
+          measurements you enter in IronTap are stored exclusively on your own device using local
+          storage (IndexedDB / LocalStorage). IronTap never uploads your training log to any server.
+        </p>
+        <p>
+          Because your data never leaves your device, uninstalling the app or clearing app storage
+          permanently deletes your local log unless you export a backup first. You can export or
+          import your data anytime in JSON, CSV, or plain-text formats directly from the History tab.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>3. Android App Permissions &amp; Network Usage</h2>
+        <p>The IronTap Android app makes zero background tracking or analytics network requests.</p>
+        <ul>
+          <li>
+            <strong>Notifications &amp; Vibration:</strong> Used solely to alert you when your
+            rest timer finishes while your screen is locked or the app is in the background.
+          </li>
+          <li>
+            <strong>Local Files / Android Share Sheet:</strong> Used solely when you explicitly
+            tap Export, Share Backup, or Import to save or load your own workout files.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>4. Public Website (getirontap.github.io)</h2>
+        <p>
+          The optional public download page and web app at <code>getirontap.github.io</code> do
+          not use advertising cookies or cross-site trackers. They may increment simple, anonymous
+          aggregate page or button tally counters (no cookies, no user IDs, no personal information,
+          and no workout contents). These website counters are completely disabled inside the
+          Android app.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>5. Children's Privacy</h2>
+        <p>
+          IronTap does not knowingly collect personal information from anyone, including children
+          under 13 years of age.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>6. Changes &amp; Contact</h2>
+        <p>
+          If this privacy policy is ever updated, the revised policy will be posted on this page
+          with a new effective date. For support, bug reports, or privacy questions, email:
+          <a href="mailto:getirontap@gmail.com">getirontap@gmail.com</a>.
+        </p>
+      </section>
+
+      <footer>
+        © 2026 IronTap · Built offline-first for lifters
+      </footer>
+    </main>
+  </body>
+</html>
